@@ -15,6 +15,24 @@ npx expo start
 
 Connect the phone to the same Wi-Fi as the computer and scan the QR code, using the camera on iPhone or Expo Go on Android. Press `w` in the terminal to open the app in a browser instead.
 
+## Secrets
+
+A secret is a value that gives access to something, such as a password or an API key. This repository is public, so secrets must never be committed.
+
+- Keep local secrets in `.env.local`. Git ignores all `.env` files except `.env.example`, which lists the names of the variables without real values.
+- Never put a secret in the app, including in variables that start with `EXPO_PUBLIC_`. Anyone who has the app can read them.
+- If a secret is leaked, revoke it at the service it belongs to and create a new one. Deleting the file is not enough, because the secret is still in the git history.
+
+## Vulnerable packages
+
+Dependabot alerts warn when a package has a known vulnerability. For each alert:
+
+1. Check whether the package is part of the app or only used by the build tools. Vulnerabilities in the app are more urgent.
+2. Run `npx expo install --check` to see whether a newer version that fits the Expo SDK is available.
+3. If there is no fix yet, leave the alert open and write down why in an issue.
+
+Do not run `npm audit fix --force`. It can replace Expo with an old version that does not work with the rest of the app.
+
 ## From issue to merge
 
 All changes go through a pull request. Nobody pushes directly to `main`.
