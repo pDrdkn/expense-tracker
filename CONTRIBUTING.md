@@ -15,6 +15,14 @@ npx expo start
 
 Connect the phone to the same Wi-Fi as the computer and scan the QR code, using the camera on iPhone or Expo Go on Android. Press `w` in the terminal to open the app in a browser instead.
 
+## Secrets
+
+A secret is a value that gives access to something, such as a password or an API key. This repository is public, so secrets must never be committed.
+
+- Keep local secrets in `.env.local`. Git ignores all `.env` files except `.env.example`, which lists the names of the variables without real values.
+- Never put a secret in the app, including in variables that start with `EXPO_PUBLIC_`. Anyone who has the app can read them.
+- If a secret is leaked, revoke it at the service it belongs to and create a new one. Deleting the file is not enough, because the secret is still in the git history.
+
 ## From issue to merge
 
 All changes go through a pull request. Nobody pushes directly to `main`.
